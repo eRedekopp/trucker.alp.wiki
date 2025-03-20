@@ -6,7 +6,7 @@ The `Main` agent is relatively simple and doesn't contain much business logic. I
 
 The `Main` agent contains most of the parameters for the model. For convenience, these are separated into categories which are grouped together in the canvas area.
 
-* Legal Limits
+* **Legal Limits**
   * These mirror the actual laws on commercial driver hours-of-service limits.
   * `maxDutyHours7Day`: How many hours may a trucker be on-duty in each 7-day period? Real law defines this as being 60 hours.
   * `maxDutyHours8Day`: How many hours may a trucker be on-duty in each 8-day period? Real law defines this as being 70 hours.
