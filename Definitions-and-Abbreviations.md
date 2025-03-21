@@ -5,3 +5,7 @@
 * **Restart Rest**: A long rest for more than a day intended to reset the clock on the driver's 60/70 hour rules. 
 * **Home Rest**: An extended rest (i.e. longer than a restart rest) at the driver's home.
 * **Driving Period**: The period of time in between *Home Rests*.
+* **Truck Stop**: A location intended for overnight parking for truckers with facilities, food, etc.
+* **Gas Station**: A location with refuelling facilities suitable for commercial trucking, as well as a basic convenience store, but no overnight parking.
+* **Rest Area**: A location with overnight parking available to truckers but no services available such as showers or food.
+* **Unsafe Location**: A parking location that is not a truck stop, gas station, or rest area. This can be imagined to be a highway ramp, an abandoned lot, or some other ad-hoc parking location when no other parking is available. 
