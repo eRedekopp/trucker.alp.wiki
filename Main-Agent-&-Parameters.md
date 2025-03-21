@@ -1,6 +1,6 @@
 # Overview
 
-The `Main` agent is relatively simple and doesn't contain much business logic. It mostly just gets everything ready and starts the simulation. 
+The `Main` agent is relatively simple and doesn't contain much business logic. It mostly just gets everything ready and starts the simulation. It also has some nice visuals that can be used while running the model in the AnyLogic UI on the local machine. Since the parameters are all included in the `Main` agent, we include the parameter list in this page too.
 
 # Parameters
 
@@ -34,3 +34,18 @@ The `Main` agent contains most of the parameters for the model. For convenience,
 * **Driver Behaviour**
   * `doTrucksReturnHome`: If no, then truckers are in a single long driving period and never return home for home rest.
   * `targetDaysInDrivingPeriod`: If home rests are enabled, trucks will drive for this many days before returning home from wherever they are.
+  * `{mean,stdev,max}HomeRestHours`: Parameters for the normal distribution from which drivers draw the length of their home rests.
+  * `driverMilesPerHour`: The constant speed at which truckers travel whenever they are driving, in MPH.
+  * `maxDriveTimeOvershootHours`: How far over their legal hours will a trucker go to reach a truck stop if the only alternative is to park in an unsafe location?
+  * `maxDriveTimeUndershootHours`: How far under their legal hours will a trucker go to reach a truck stop if the only alternative is to drive past the farthest truck stop and park in an unsafe location?
+  * `{min,max,mean,stdev}WaitBeforeStart`: Parameters for the normal distribution from which truckers draw the length of their wait before they start their first driving period. Drivers' start times are staggered so that they get more evenly spread out and reduce the length of the burn-in period.
+
+* **Rest Area Randomization**
+  * The dataset for rest areas does not contain any data about parking capacity, so we have to make some up. We sort rest areas into one of three categories: "Welcome Center", "Service Plaza", and "Other". Categorization is based on the truck stop's name in the dataset; for example, all rest areas with "welcome center" in the name are considered to be welcome centres. Rest areas are assigned capacities based on their type, given by the parameters below:
+  * `welcomeCenterParking`
+  * `servicePlazaParking`
+  * `otherRestAreaParking`
+
+# Visuals
+
+The visuals are nice to use for debugging and running small runs on your local machine. However, the broader visualization tool should be used for more detailed visualizations. In fact, these visuals will likely not be supported in the long term.
