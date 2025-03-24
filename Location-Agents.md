@@ -1,6 +1,6 @@
 # Overview
 
-Locations are agents representing any place where a trucker might park, or might retrieve/deliver a load. These come in a few different varieties. Currently, each location variety is represented by its own agent type. This might end up being a problem if we need to run the model using Anylogic PLE because we have too many agent types, but it's unclear whether that will be a problem.
+Locations are agents representing any place where a trucker might park, or might retrieve/deliver a load. These come in a few different varieties.
 
 # Location Types
 
@@ -33,3 +33,7 @@ A `TruckStop` is a `StoppableLocation` where trucks can stop for a short rest, l
 ## LocationAlongPath (JHighway)
 
 # Handling Locations
+
+# Possible Improvements
+
+This is needlessly complex. We could handle all of this through a single agent type with a parameter called "StopType". 
