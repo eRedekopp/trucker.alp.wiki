@@ -23,5 +23,6 @@
 * **N-Day Rule**: The regulation defining the total number of duty hours a trucker may work in N days. For the purposes of this rule, a day is simply the 24-hour span between two midnights with no consideration for the time or duration of a trucker's breaks. 
 * **7-Day Rule**: See *N-Day Rule*
 * **8-Day Rule**: See *N-Day Rule*
-* **{60,70}-Hour Rule**: 7-day and 8-day rules. 
-  * This is the common parlance in the trucking industry, however it is specific to the current regulations and would have to change if we considered a scenario where the regulations were different. Thus, we use "N-Day Rule" more commonly in this model because it is more generic. However, you may see occurrences in the model where the N-day rules are referred to this way. 
+* **60-Hour Rule**: Interchangeable with *7-Day Rule*.
+* **70-Hour Rule**: Interchangeable with *8-Day Rule*.
+  * This is the common parlance in the trucking industry, however it refers specifically to the current regulations and would have to change if we considered a scenario where the regulations were different. Thus, we use "N-Day Rule" more commonly in this model because it is more generic. However, you may see occurrences in the model where the N-day rules are referred to this way. 
