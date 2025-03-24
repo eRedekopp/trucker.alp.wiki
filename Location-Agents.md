@@ -10,7 +10,7 @@ This is meant to be an abstract class and shouldn't be used directly. It has a l
 
 ## StoppableLocation (abstract class)
 
-This is meant to be an abstract class and shouldn't be used directly. It inherits from `Location` but adds a couple of extra details: a new parameter called `capacity`, and a network containing all the currently-parked trucks. Trucks connect to this network when they arrive at a StoppableLocation and disconnect when they leave. 
+This is meant to be an abstract class and shouldn't be used directly. It inherits from `Location` but adds a couple of extra details: a new parameter called `capacity` representing the maximum number of truckers who can be parked there at any time, and a network containing all the currently-parked trucks. Trucks connect to this network when they arrive at a StoppableLocation and disconnect when they leave. 
 
 ## City
 
