@@ -4,6 +4,10 @@ Trucker.alp is an AnyLogic model along with some supporting software. It is an i
 
 This wiki describes the model logic and provides a guide to understanding and stepping through the .alp file in AnyLogic.
 
+# Reading this documentation
+
+Each agent type has its own page describing its behaviour, parameters, and sources of data if applicable. Most of the parameters are described in the `Main` agent's documentation. Many sections also include a section on possible improvements, which should be carefully considered before making any major refactors to the model or reimplementing it. 
+
 # Running the model
 
 ## AnyLogic
