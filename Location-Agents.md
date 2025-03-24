@@ -12,15 +12,15 @@ This is meant to be an abstract class and shouldn't be used directly. It has a l
 
 This is meant to be an abstract class and shouldn't be used directly. It inherits from `Location` but adds a couple of extra details: a new parameter called `capacity` representing the maximum number of truckers who can be parked there at any time, and a network containing all the currently-parked trucks. Trucks connect to this network when they arrive at a StoppableLocation and disconnect when they leave. 
 
+**TODO**: queries and rejections
+
 ## City
 
 A `City` is a `Location` where trucks can deliver or retrieve a load and nothing else. To deliver or retrieve a load, a trucker drives to the `City`'s (lat, lon) coordinates and stops. There is no representation of driving to a specific warehouse, nor is there any representation of traffic. `City` agents are initialized by reading from the USA_Major_Cities data file.
 
-Truckers do not consider cities to be places where they can sleep or rest, and they do not have a network connecting currently-parked `Trucker`s. However, a trucker will sleep in a city if their hours expire while they are in detention. This behaviour is described in more detail in the `Trucker` agent documentation.
-
 ## GasStation
 
-A `GasStation` is a `StoppableLocation` where trucks can stop for a short rest or to get fuel, but cannot stay for a long rest. `GasStation` agents are initialized by reading from the Allstays data file and selecting those where the number of stops is not listed or is listed as 1 or 0 spaces. 
+A `GasStation` is a `StoppableLocation` where trucks can stop for a short rest or to get fuel, but cannot stay for a long rest. Truckers have no serious preference on whether they stop at a `GasStation` vs. a `TruckStop` or `RestArea` because they will only ever stop briefly for a short rest or fuel. `GasStation` agents are initialized by reading from the Allstays data file and selecting those where the number of stops is not listed or is listed as 1 or 0 spaces. 
 
 ## TruckStop
 
@@ -28,12 +28,40 @@ A `TruckStop` is a `StoppableLocation` where trucks can stop for a short rest, l
 
 ## RestArea
 
+A `RestArea` is a `StoppableLocation` where trucks can stop for a short rest or long rest. Truckers generally prefer not to stop at a `RestArea`, as described in the Truck Stop Selection Logic flowchart. `RestArea` agents are initialized by reading from the rest_areas data file and assigning a capacity. This behaviour at initialization is described in more detail in the *Parameters* section of the `Main` agent documentation.
+
 ## RoadsideTruckStop
+
+A `RoadsideTruckStop` is a `StoppableLocation` generated at a location along the side of the highway where a trucker will stop for a short rest or sleeper rest when necessary. Truckers strongly prefer not to stop at a RoadsideTruckStop and will only do so if no other options are available, as described in the Truck Stop Selection Logic flowchart. `RoadsideTruckStop` agents are generated ad-hoc when needed by a trucker, and deleted when the trucker departs. 
+
+A `RoadsideTruckStop` is generated at the current location when a trucker's hours expire while in detention at a shipper/receiver. This is the only circumstance where stopping at a `RoadsideTruckStop` is *not* considered to be a parking violation. Parking at a `RoadsideTruckStop` in any other circumstance is considered to be a parking violation.
 
 ## LocationAlongPath (JHighway)
 
+This class is not an agent, but is worth mentioning for clarity. The JHighway package generates these objects called LocationAlongPath, representing a location that is specifically along the driver's current route (and thus considered to be a potential target). You may see these objects being used in Trucker.alp code. Similarly, you may occasionally see raw use of the com.github.eredekopp.JHighway.Location class -- this is the Location class used in JHighway and is not an agent type; use of this class should be avoided unless necessary to avoid confusion. See the JHighway documentation for more information.
+
 # Handling Locations
+
+`Location` agents are stored in multiple different locations for different purposes.
+
+## Agents
+
+Locations are stored as Agents with their own behaviours and interactions with agents, as described above. These are usually only used when we need to interact directly with the `Location` agent in the model, not so much to get general information about locations. 
+
+## JHighway
+
+Locations are stored in `JHighway` in the form of `JHighway.Location` objects for the purpose of finding stops along the trucker's route. Stops are saved here at model startup with only their location, type, and ID, so that they can be retrieved as an Agent when needed. For more information, see the `JHighway` documentation and the `Routing` section of the `Trucker` agent documentation.
+
+## Quadtree
+
+This is a `LocationQuadTree` object lifted from JHighway. It is a simple quadtree that allows us to efficiently query for cities within a given area, for example in `getRandomCityWithinRange`.
+
+## GravityModelDistribution
+
+This is a `GravityModelDistribution` from the .jar file of the same name. See its documentation for more details -- this allows us to draw random cities from a probability distribution weighted by a combination of their distance from the trucker's current location and their population. 
 
 # Possible Improvements
 
-This is needlessly complex. We could handle all of this through a single agent type with a parameter called "StopType". 
+This is probably more complex than necessary. It's kinda nice to have the different classes for things but we should probably just collapse it down into a single class with a parameter called StopType; or maybe only the 2 classes Location and StoppableLocation. 
+
+`JHighway`, `citiesQuadtree`, and `gravityModelDistribution` contain a fair bit of duplicate information that could be shared amongst them. It's probably not a huge deal given the small-ish number of locations, but could probably be combined into a single tool for better efficiency.
