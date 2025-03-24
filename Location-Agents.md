@@ -42,7 +42,7 @@ This class is not an agent, but is worth mentioning for clarity. The JHighway pa
 
 # Handling Locations
 
-`Location` agents are stored in multiple different locations for different purposes.
+Information about Locations is stored in a few different places which are used for different purposes. This section deals with JHighway and GravityModelDistribution which are dependencies of Trucker.alp; you can find more details about them in their specific documentation and the home page of this documentation. 
 
 ## Agents
 
