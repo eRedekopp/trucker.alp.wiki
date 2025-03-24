@@ -13,7 +13,7 @@
 * **Unsafe Location**: A parking location that is not a truck stop, gas station, or rest area. This can be imagined to be a highway ramp, an abandoned lot, or some other ad-hoc parking location when no other parking is available.
 * **Shipper / Receiver**: A location where a trucker either picks up or drops off a load. In the model, each city is assumed to have a single shipper/receiver at the city's centre. 
 
-# Time Periods
+## Time Periods
 * **Driving Period**: The period of time in between *Home Rests*.
 * **Detention**: Time spent at the shipper or receiver waiting to start driving.
 
