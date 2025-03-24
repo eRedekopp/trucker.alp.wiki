@@ -11,3 +11,5 @@
 * **Unsafe Location**: A parking location that is not a truck stop, gas station, or rest area. This can be imagined to be a highway ramp, an abandoned lot, or some other ad-hoc parking location when no other parking is available. 
 * **Detention**: Time spent at the shipper or receiver waiting to start driving.
 * **Shipper / Receiver**: A location where a trucker either picks up or drops off a load. In the model, each city is assumed to have a single shipper/receiver at the city's centre. 
+* **Parking Violation**: An incident where a trucker parks in an unsafe location because no other options are available.
+* **Hours Violation**: An incident where a trucker drives or is on duty for more hours than allowed by regulation. 
