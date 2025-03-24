@@ -12,6 +12,7 @@
 * **Rest Area**: A location with overnight parking available to truckers but no services available such as showers or food.
 * **Unsafe Location**: A parking location that is not a truck stop, gas station, or rest area. This can be imagined to be a highway ramp, an abandoned lot, or some other ad-hoc parking location when no other parking is available.
 * **Shipper / Receiver**: A location where a trucker either picks up or drops off a load. In the model, each city is assumed to have a single shipper/receiver at the city's centre. 
+* **Destination**: When this word is used, it typically means the shipper/receiver toward which a Trucker is currently travelling as opposed to its next stop along the way. 
 
 ## Time Periods
 * **Driving Period**: The period of time in between *Home Rests*.
