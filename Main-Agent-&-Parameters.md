@@ -46,6 +46,12 @@ The `Main` agent contains most of the parameters for the model. For convenience,
   * `servicePlazaParking`
   * `otherRestAreaParking`
 
+# Initialization
+
+TODO gravitymodel, filtering to region, etc.
+
+TODO jhighway, routeprovider, etc in own paragraph
+
 # Visuals
 
 The visuals are nice to use for debugging and running small runs on your local machine. However, the broader visualization tool should be used for more detailed visualizations. In fact, these visuals will likely not be supported in the long term.
