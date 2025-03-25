@@ -12,7 +12,7 @@ This is meant to be an abstract class and shouldn't be used directly. It has a l
 
 This is meant to be an abstract class and shouldn't be used directly. It inherits from `Location` but adds a couple of extra details: a new parameter called `capacity` representing the maximum number of truckers who can be parked there at any time, and a network containing all the currently-parked trucks. Trucks connect to this network when they arrive at a StoppableLocation and disconnect when they leave. 
 
-Before a truck can stop at a `StoppableLocation`, they must first ask whether there is space for them. This occurs as soon as the truck arrives at the location; the `Trucker` has no knowledge of the `StoppableLocation`'s state before arriving. If the stop has space, it will reply with an acceptance message and the `Trucker` will park and be added to the network. If not, it replies with a rejection message and the truck is sent away without ever being added to the network. Before leaving, `Truckers` must send a message to the stop notifying it of their departure so it can be accounted for and removed from the network. 
+Before a truck can stop at a `StoppableLocation`, they must first ask whether there is space for them.  If the stop has space, it will reply with an acceptance message and the `Trucker` will park and be added to the network. If not, it replies with a rejection message and the truck is sent away without ever being added to the network. Before leaving, `Truckers` must send a message to the stop notifying it of their departure so it can be accounted for and removed from the network. This behaviour is also discussed in the *Stops* section of the `Trucker` agent documentation.
 
 ## City
 
