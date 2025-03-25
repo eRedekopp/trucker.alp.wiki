@@ -27,3 +27,6 @@
 * **60-Hour Rule**: Interchangeable with *7-Day Rule*.
 * **70-Hour Rule**: Interchangeable with *8-Day Rule*.
   * This is the common parlance in the trucking industry, however it refers specifically to the current regulations and would have to change if we considered a scenario where the regulations were different. Thus, we use "N-Day Rule" more commonly in this model because it is more generic. However, you may see occurrences in the model where the N-day rules are referred to this way. 
+
+## Other
+* **Driver**: Interchangeable with `Trucker`.
