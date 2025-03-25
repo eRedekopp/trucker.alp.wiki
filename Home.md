@@ -8,6 +8,8 @@ This wiki describes the model logic and provides a guide to understanding and st
 
 Each agent type has its own page describing its behaviour, parameters, and sources of data if applicable. Most of the parameters are described in the `Main` agent's documentation. Many sections also include a section on possible improvements, which should be carefully considered before making any major refactors to the model or reimplementing it. 
 
+Some of the more complex decision processes in this model are illustrated by flow charts which can be found in the private Google Drive folder for this project (**TODO** move them here). If you are studying this model for the first time, you will probably find it very helpful to keep those charts handy as a reference. 
+
 # Running the model
 
 ## AnyLogic
