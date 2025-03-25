@@ -80,21 +80,57 @@ If the answer to 1 or 2 is less than 3 hours, then take a `RestartRest`, otherwi
 
 Trucks always fuel up any time they stop at a truck stop or gas station  right before they leave, no matter what. They will also stop specifically for fuel when they detect that they need it (see the Truck Stop Selection Logic flowchart), but I assume this doesn't happen very often.
 
-**TODO** this is kinda dumb, like what are we even modelling here? Is fuel really relevant? I doubt it's a limiting factor very often. Should we just remove fuel from the model?
+**TODO** this is kinda dumb, like what are we even modelling here? Is fuel really relevant? I doubt it's a limiting factor very often. Should we just remove it from the model?
 
 # Time Tracking
 
 Each `Trucker` keeps track of the number of hours that they were on duty in the past day each day at midnight no matter their current state. This is stored in the `hoursOnDutyPerDayThisPeriod` variable, which is a Map storing these numbers of hours keyed by the day on which they occurred. The main purpose of this variable is to calculate our numbers of hours for the 7/8 day rules. The variable is reset every time we take a home rest and saves the hours for all days since the start of the current driving period.
 
+There is a *small imperfection* with the way that drivers track their hours. If a driver is off duty the calculation is very simple: simply return the tally of duty hours that we logged for the day. If a driver is currently driving, then we return the tally of duty hours logged plus the time since they started driving. The imperfect calculation happens when the driver is in detention at midnight. We can't know in advance whether the driver's detention hours will be returned as rest credit, and thus whether the detention hours will count as duty hours. The `Trucker` agent is programmed to assume that their detention hours will count as duty hours when logging at midnight, and *no correction is made* if that ends up not being the case. This could potentially mess with how drivers figure out their N-day rules -- I haven't done any testing on this yet.
+
 # Stops
 
-## Inquiries
+This section discusses the process of arriving at a `Location` from the `Trucker`'s perspective. This behaviour is also discussed in the `Location` agent documentation. Note that some of this information is better illustrated by the Truck Stop Selection Logic flowchart. 
 
-## Networks
+The process for arriving at a stop differs depending on whether it is a `Location` or a `StoppableLocation`. The two cases are described below. Note that any time a `Trucker` stops for a `SleeperRest` anywhere except a truck stop, they will go to the nearest truck stop en route for a short rest afterward. We imagine that in the real-world scenario the driver would use this opportunity to buy food, shower, etc. 
 
-## Rest Credit
+## Stoppable Location
+
+### Inquiries
+
+When a `Trucker` arrives at a `StoppableLocation`, they first must inquire with the stop about whether there is enough space for them. This occurs as soon as the truck arrives at the location; the `Trucker` has no knowledge of the `StoppableLocation`'s state before arriving. If the `Trucker` is rejected from the stop, they are immediately sent away without ever entering the location or connecting to its network. After a rejection, a `Trucker` runs the normal process from the Truck Stop Selection Logic flowchart to search for more available stops.
+
+When a `Trucker` departs from a `StoppableLocation` after being accepted and staying for a rest, they must send a message to the location notifying it of its departure so that it can be accounted for and removed from the network.
+
+### Networks
+
+`StoppableLocation` agents have a network containing all currently-parked `Trucker` agents. Currently, this doesn't have any effect besides connecting and disconnecting agents as they arrive and depart. This scaffolding is here so that we can easily implement interactions between `Trucker` agents in future iterations of this model.
+
+## Shipper / Receiver
+
+### Detention
+
+When a `Trucker` arrives at a shipper / receiver (i.e. a `City`), they are randomly assigned a length of time that they will be required to stay there before starting back on their journey. This is called the *detention time*. Time spent in detention is considered to be *on duty* and will count toward duty hours but not driving hours. A driver will stay in detention for the full length of time regardless of their remaining duty or driving hours at the time of their arrival. 
+
+### Rest Credit
+
+When a `Trucker` ends their detention and they are past their legal duty or driving hours (e.g. their duty hour limit came up while they were in detention), then they are given back the time they spent in detention as *rest credit*. The `Trucker` will immediately take a `SleeperRest` at their current location, minus their number of rest credit hours, and this does not count as an hours or parking violation. We imagine that in the real-world scenario, the driver is aware that their hours will run out while in detention and so immediately hop into the sleeper cab to start their rest while the shipper/receiver handles the load. 
 
 # Routing
+
+Routing is performed through JHighway, which is a separate package from Trucker.alp also written by me. More details can be found in the JHighway documentation. This section will focus on specifically how JHighway is used in Trucker.alp.
+
+JHighway is loaded with a set of highways and a list of locations. It provides routes along the highways along with locations nearby to points along that route. This provides the `Trucker` with an efficient and nicely refined list of potential stops along their route and avoids having to frequently consider all locations at once.
+
+Note the classes `JHighwayWrapper` and `RouteDataWrapper` which provide nicer interfaces to JHighway objects designed for this specific use case, and do some translation into objects suitable for use within AnyLogic.
+
+## JHighwayRouteProvider 
+
+The .alp file contains the Java class `JHighwayRouteProvider`, which is used for all routing in the model. There is only a single instance of `JHighwayRouteProvider` in the model which is set as the route provider for all `Trucker` agents. 
+
+*Using this class requires a bit of a hack* which was necessary to improve efficiency. It is faster to make one large query to JHighway than to make many small ones, and having the entire route and possible stops pre-loaded at the start of the trip helps a lot with efficiency more generally. This approach is directly in conflict with the approach of the AnyLogic `RouteProvider` class which is only designed to find the route for the current stretch of travel. As far as I can tell, there is no way for the `RouteProvider` to know which agent is requesting the route, and thus it can't refer to some cached set of routes for all agents. 
+
+The "hack" allows us to mimic this caching behaviour. The route is cached within the `Trucker` agent and that agent must always call the `setCurrentRouteData` method before calling the `moveTo` method. Because ABMs are inherently single-threaded, there is no risk of agents clobbering each other's routes by requesting them at the same time. Once the route has been provided for a given stretch of the trip, that geographic data is saved within the `Trucker` and stays there until they need to request a route for the next stretch. Testing has confirmed that this has no effect on the actual behaviour of the `RouteProvider`; however this is gross and messy and really should be improved if at all possible.
 
 # Possible Improvements
 
