@@ -139,3 +139,5 @@ The handling of fuel is kinda dumb, like what are we even modelling here? Is fue
 What the heck is up with `getNextRestType`? That looks like a gross hack and I can't remember why I did it that way. 
 
 In the future, it might be a problem that we select the driver's next stop when they start driving and don't allow them to change their mind along the way. Make sure that future implementations keep this option open. 
+
+Find a workaround for the JHighwayRouteProvider hack
