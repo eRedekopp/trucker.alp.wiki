@@ -78,7 +78,7 @@ If the answer to 1 or 2 is less than 3 hours, then take a `RestartRest`, otherwi
 
 ## Fuelling
 
-Trucks always fuel up any time they stop at a truck stop or gas station  right before they leave, no matter what. They will also stop specifically for fuel when they detect that they need it, but I assume this doesn't happen very often.
+Trucks always fuel up any time they stop at a truck stop or gas station  right before they leave, no matter what. They will also stop specifically for fuel when they detect that they need it (see the Truck Stop Selection Logic flowchart), but I assume this doesn't happen very often.
 
 **TODO** this is kinda dumb, like what are we even modelling here? Is fuel really relevant? I doubt it's a limiting factor very often. Should we just remove fuel from the model?
 
