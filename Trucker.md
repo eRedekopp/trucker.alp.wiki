@@ -80,8 +80,6 @@ If the answer to 1 or 2 is less than 3 hours, then take a `RestartRest`, otherwi
 
 Trucks always fuel up any time they stop at a truck stop or gas station  right before they leave, no matter what. They will also stop specifically for fuel when they detect that they need it (see the Truck Stop Selection Logic flowchart), but I assume this doesn't happen very often.
 
-**TODO** this is kinda dumb, like what are we even modelling here? Is fuel really relevant? I doubt it's a limiting factor very often. Should we just remove it from the model?
-
 # Time Tracking
 
 Each `Trucker` keeps track of the number of hours that they were on duty in the past day each day at midnight no matter their current state. This is stored in the `hoursOnDutyPerDayThisPeriod` variable, which is a Map storing these numbers of hours keyed by the day on which they occurred. The main purpose of this variable is to calculate our numbers of hours for the 7/8 day rules. The variable is reset every time we take a home rest and saves the hours for all days since the start of the current driving period.
@@ -135,6 +133,8 @@ The "hack" allows us to mimic this caching behaviour. The route is cached within
 # Possible Improvements
 
 Rather than starting to drive home if we're within 48 hours of `targetDaysInDrivingPeriod`, we should have a parameter that defines when we decide to start driving home and take the 48 hour thing out.
+
+The handling of fuel is kinda dumb, like what are we even modelling here? Is fuel really relevant? I doubt it's a limiting factor very often. Should we just remove it from the model?
 
 What the heck is up with `getNextRestType`? That looks like a gross hack and I can't remember why I did it that way. 
 
