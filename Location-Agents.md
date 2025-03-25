@@ -18,6 +18,8 @@ Before a truck can stop at a `StoppableLocation`, they must first ask whether th
 
 A `City` is a `Location` where trucks can deliver or retrieve a load and nothing else. To deliver or retrieve a load, a trucker drives to the `City`'s (lat, lon) coordinates and stops. There is no representation of driving to a specific warehouse, nor is there any representation of traffic. `City` agents are initialized by reading from the USA_Major_Cities data file.
 
+A `City` is not a `StoppableLocation` and thus it has no network of parked `Truckers`, and a `Trucker` cannot stop at one for a rest during a driving period. However, a `Trucker` will take their home rest at their home `City` without being connected to any network.
+
 ## GasStation
 
 A `GasStation` is a `StoppableLocation` where trucks can stop for a short rest or to get fuel, but cannot stay for a long rest. Truckers have no serious preference on whether they stop at a `GasStation` vs. a `TruckStop` or `RestArea` because they will only ever stop briefly for a short rest or fuel. `GasStation` agents are initialized by reading from the Allstays data file and selecting those where the number of stops is not listed or is listed as 1 or 0 spaces. 
