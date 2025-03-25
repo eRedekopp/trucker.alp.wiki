@@ -37,10 +37,9 @@ If home rest is enabled in the experiment parameters, then `Trucker` agents will
 
 ## Stop Selection
 
-This behaviour is illustrated in the TruckStopSelectionLogic flowchart in the private Google Drive folder for this project.
+This behaviour is illustrated in the TruckStopSelectionLogic flowchart in the private Google Drive folder for this project. The stop selection logic is critical to the model's behaviour, as it is a key driver of when/how truck stops become crowded with drivers. 
 
 ## Rest Selection
-
 
 ## Fuelling
 
@@ -53,3 +52,7 @@ This behaviour is illustrated in the TruckStopSelectionLogic flowchart in the pr
 ## Rest Credit
 
 # Routing
+
+# Possible Improvements
+
+Rather than starting to drive home if we're within 48 hours of `targetDaysInDrivingPeriod`, we should have a parameter that defines when we decide to start driving home and take the 48 hour thing out.
