@@ -6,9 +6,26 @@ At its core, a `Trucker` simply alternates between different sub-states of *Driv
 
 Essentially everything of consequence happens at the points where a `Trucker` starts or stops driving. The only exception to this is when the clock hits midnight and every `Trucker` logs their duty hours in the past 24 hours no matter their current state. 
 
+# Variables
+
+* `destination`: The city where we are retrieving/delivering our next load.
+* `nextStop`: A duple containing the `RestType` and `StoppableLocation` that we've decided on for our next stop along our journey. If this is the destination, then the `StoppableLocation` field is `null`.
+* `gallonsConsumed`: The quantity of fuel consumed since we last refuelled.
+* `home`: The `Trucker`'s home city.
+* `isGoingHome`: Are we currently heading home? As opposed to heading toward a shipper/receiver.
+* `plannedStops`: A list containing all the stops that we've already planned on taking, as duples of `RestType` and `StoppableLocation`.
+* `nextRestType`: The `RestType` that we will take when we arrive at our next stop. 
+  * This value is both accessed and set via the `getNextRestType` function (which is bad SWE on my part) but I can't for the life of me remember why I thought it was a good idea to do that. I have a vague recollection of it being important, though, and so I won't be touching that for the moment.
+* `currentRoute`: Navigation information including nearby stops for the current trip, provided by JHighway.
+* `restCreditHours`: See the *Rest Credit* section of this document.
+* `homeRestHours`: How long is our next home rest going to be?
+  * This is its own variable that gets set immediately before arriving at home and before the simulation start. It was somewhat easier to have this as its own variable so that we had a little more freedom on how to set the length of the timeout transition out of the `AtHome` state. In hindsight it seems like a bit of a hack. 
+* Time Tracking variables
+  * These are all self-explanatory, except `hoursOnDutyPerDayThisPeriod` which is explained in the *Time Tracking* section of this document.
+
 # Initialization
 
-At startup, the `Trucker` agents are created and each calls its `initialize` function. This assigns them a random home city, creates a `Storyteller` agent to keep track of their events, and sets its route provider to the global `JHighwayRouteProvider` instance (see `Main` agent documentation for more on JHighway).
+At startup, the `Trucker` agents are created and each calls its `initialize` function. This assigns them a random home city, creates a `Storyteller` agent to keep track of their events, and sets its route provider to the global `JHighwayRouteProvider` instance (see `Routing` for more on JHighway).
 
 Each agent starts the simulation in their home city and takes a home rest before starting their first driving period. This amount of time is generated differently than it typically is when a `Trucker` arrives at home for a home rest -- namely, it has higher mean and stdev in its distribution. By spreading out agent start times, we hope to reduce the amount of burn-in time required (though we've never actually tested whether this is true).
 
@@ -24,12 +41,17 @@ A `Trucker` lives a Sisyphean existence in which they can only ever be doing one
 
 ## Destinations
 
-This behaviour is illustrated in the DestinationSelectionLogic flowchart in the private Google Drive folder for this project.
+This behaviour is illustrated in the Destination Selection Logic flowchart in the private Google Drive folder for this project.
 
 Truckers are always assigned their next city randomly, other than when they are told to go home for home rest. There are two different ways that these random cities are drawn:
 
-* When the `Trucker` is `Loaded`, we use the gravity model found in the `Main` agent. This will assign a new city randomly, weighted by a combination of each city's population and distance from the `Trucker`'s current position. See the `Main` agent documentation for more on the gravity model.
-* When the `Trucker` is `Unloaded`, we don't want them to have to drive too far to find their next load. Before selecting a random city, we first draw a random number to decide whether the new load can be found in the current city with probability `probShipperIsInSameCityAsReceiver`. If yes, the driver instantaneously arrives at the same destination again (i.e. *technically* starts and then stops driving, but drives for 0 distance) to pick up a new load. If no, then randomly select any city within `maxMilesToShipper` miles and pick up our load from there.
+### Loaded 
+
+When the `Trucker` is `Loaded`, we use the gravity model found in the `Main` agent. This will assign a new city randomly, weighted by a combination of each city's population and distance from the `Trucker`'s current position, and tuned by model parameters. You can find more information about the gravity model by looking at the documentation for the GravityModelDistribution package and the `gravityModelTau` parameter.
+
+### Unloaded
+
+When the `Trucker` is `Unloaded`, we don't want them to have to drive too far to find their next load. Before selecting a random city, we first draw a random number to decide whether the new load can be found in the current city with probability `probShipperIsInSameCityAsReceiver`. If yes, the driver instantaneously arrives at the same destination again (i.e. *technically* starts and then stops driving, but drives for 0 distance) to pick up a new load. If no, then randomly select any city within `maxMilesToShipper` miles and pick up our load from there.
 
 ### Home Rest
 
@@ -37,11 +59,32 @@ If home rest is enabled in the experiment parameters, then `Trucker` agents will
 
 ## Stop Selection
 
-This behaviour is illustrated in the TruckStopSelectionLogic flowchart in the private Google Drive folder for this project. The stop selection logic is critical to the model's behaviour, as it is a key driver of when/how truck stops become crowded with drivers. 
+This behaviour is illustrated in the Truck Stop Selection Logic flowchart in the private Google Drive folder for this project. The stop selection logic is critical to the model's behaviour, as it is a key driver of when/how truck stops become crowded with drivers. 
+
+Each time a `Trucker` starts driving, they run the decision process described in the Truck Stop Selection Logic flowchart. This is well explained by the flowchart and doesn't require much additional comment in this document. In brief, if the Trucker hasn't already decided on their next stop, then they first check how far they can drive that day, find the stop that gets them closest to that number, plan for a 30-minute rest along the way if needed, and start driving. This is simple and routine when a `Trucker` is just starting for the day and has plenty of hours. However, this process also runs after a truck gets rejected from a truck stop and the truck might have a very small number of remaining hours, which can get nasty and send trucks to undesirable locations when nearby parking is full. 
 
 ## Rest Selection
 
+This behaviour is illustrated in the Rest Type Selection Logic flowchart in the private Google Drive folder for this project. This behaviour only applies when the 7/8 day rule is enabled for the experiment. When a `Trucker` selects their next stop through the process described above, they don't immediately choose whether their next rest will be a `SleeperRest` or a `RestartRest`. Instead they decide which one immediately before they start resting. 
+
+If the 7/8 day rule is disabled, then we always decide to take a `SleeperRest` and never a `RestartRest`. Similarly, a `Trucker` will never take a `RestartRest` anywhere except a truck stop. 
+
+If none of the above applies and we need to select which rest type to take, then we ask two questions:
+
+1. If I stopped right now, how many hours could I drive after taking a `SleeperRest`?
+2. If I stopped right now, took a `SleeperRest`, drove the whole number of hours from 1, then stopped for another `SleeperRest`, how many hours could I drive before I would need to take a third `SleeperRest`?
+
+If the answer to 1 or 2 is less than 3 hours, then take a `RestartRest`, otherwise take a `SleeperRest`.
+
 ## Fuelling
+
+Trucks always fuel up any time they stop at a truck stop or gas station  right before they leave, no matter what. They will also stop specifically for fuel when they detect that they need it, but I assume this doesn't happen very often.
+
+**TODO** this is kinda dumb, like what are we even modelling here? Is fuel really relevant? I doubt it's a limiting factor very often. Should we just remove fuel from the model?
+
+# Time Tracking
+
+Each `Trucker` keeps track of the number of hours that they were on duty in the past day each day at midnight no matter their current state. This is stored in the `hoursOnDutyPerDayThisPeriod` variable, which is a Map storing these numbers of hours keyed by the day on which they occurred. The main purpose of this variable is to calculate our numbers of hours for the 7/8 day rules. The variable is reset every time we take a home rest and saves the hours for all days since the start of the current driving period.
 
 # Stops
 
@@ -56,3 +99,7 @@ This behaviour is illustrated in the TruckStopSelectionLogic flowchart in the pr
 # Possible Improvements
 
 Rather than starting to drive home if we're within 48 hours of `targetDaysInDrivingPeriod`, we should have a parameter that defines when we decide to start driving home and take the 48 hour thing out.
+
+What the heck is up with `getNextRestType`? That looks like a gross hack and I can't remember why I did it that way. 
+
+In the future, it might be a problem that we select the driver's next stop when they start driving and don't allow them to change their mind along the way. Make sure that future implementations keep this option open. 
