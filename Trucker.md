@@ -39,7 +39,7 @@ A `Trucker` lives a Sisyphean existence in which they can only ever be doing one
 * *Resting*: At a StoppableLocation (see `Location` agent documentation) resting before driving again in order to comply with regulations.
 * *Driving*: On the road heading toward the next stop in their journey.
 
-## Destinations
+## Destination Selection
 
 This behaviour is illustrated in the Destination Selection Logic flowchart in the private Google Drive folder for this project.
 
