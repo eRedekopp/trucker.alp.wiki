@@ -13,7 +13,7 @@ Essentially everything of consequence happens at the points where a `Trucker` st
 * `gallonsConsumed`: The quantity of fuel consumed since we last refuelled.
 * `home`: The `Trucker`'s home city.
 * `isGoingHome`: Are we currently heading home? As opposed to heading toward a shipper/receiver.
-* `plannedStops`: A list containing all the stops that we've already planned on taking, as duples of `RestType` and `StoppableLocation`.
+* `plannedStops`: A list containing all the stops that we've already planned on taking, as duples of `RestType` and `StoppableLocation`. This list does not include the next stop, which is instead stored in `nextStop`.
 * `nextRestType`: The `RestType` that we will take when we arrive at our next stop. 
   * This value is both accessed and set via the `getNextRestType` function (which is bad SWE on my part) but I can't for the life of me remember why I thought it was a good idea to do that. I have a vague recollection of it being important, though, and so I won't be touching that for the moment.
 * `currentRoute`: Navigation information including nearby stops for the current trip, provided by JHighway.
