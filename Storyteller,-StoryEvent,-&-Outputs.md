@@ -21,7 +21,7 @@ The following `StoryEvent` subclasses are used:
 * **ParkingViolationEvent**: A `Trucker` commits a parking violation.
 * **StartDrivingEvent**: A `Trucker` starts driving in any circumstance.
 * **StartDrivingHomeEvent**: A `Trucker` starts a trip home to end their driving period. This type of event should never be triggered with the simulation configured such that trucks don't return home.
-* **StartNewDayEvent**: The clock hits midnight and a new day starts. All `Trucker` agents log their number of hours driven in the last day.
+* **StartNewDayEvent**: The clock hits midnight and a new day starts. All `Trucker` agents log their number of hours on duty in the last day.
 * **StartNewTripEvent**: A `Trucker` starts a new trip either to a shipper, receiver, or home. 
 * **StartSimulationEvent**: The simulation starts. All `Trucker` agents log the time and their home city. This output file should only have a single row.
 * **StopDrivingEvent**: A `Trucker` stops driving in any circumstance.
