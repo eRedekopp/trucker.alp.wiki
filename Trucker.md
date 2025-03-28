@@ -82,7 +82,7 @@ If the answer to 1 or 2 is less than 3 hours, then take a `RestartRest`, otherwi
 
 ## Fuelling
 
-Trucks always fuel up any time they stop at a truck stop or gas station  right before they leave, no matter what. They will also stop specifically for fuel when they detect that they need it (see the Truck Stop Selection Logic flowchart), but I assume this doesn't happen very often. Fuelling takes 30 minutes, is considered as on-duty time, and occurs while the trucker is still connected to the network. 
+When a `Trucker` takes any sort of rest at a `GasStation` or `TruckStop`, they will check whether their fuel level (as a proportion of total capacity) is less than `refuelThresholdPct`. They will also stop specifically for fuel when they detect that they need it (see the Truck Stop Selection Logic flowchart), but I assume this doesn't happen very often. Fuelling takes 30 minutes, is considered as on-duty time, and occurs while the trucker is still connected to the network. 
 
 # Time Tracking
 
