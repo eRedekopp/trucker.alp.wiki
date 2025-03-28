@@ -19,8 +19,8 @@ The `Main` agent contains most of the parameters for the model. For convenience,
 
 * **Experiment Parameters**
   * Miscellaneous experiment parameters
-  * `averageMPG`: The average fuel economy of truckers, in MPG. This gets randomized around a normal distribution for each trip taken by a trucker.
-    * **TODO** This should just be constant. Needless complexity.
+  * `driverMPG`: the constant fuel economy of truckers, in MPG
+    * To disable fuelling in the model, set this value to `Double.POSITIVE_INFINITY`.
   * `fuelCapacityGals`: Total fuel capacity of each trucker, constant for all truckers.
   * `numOfDrivers`: Total number of drivers in the simulation.
   * `allowUnsafeStops`: Will truckers stop overnight in unsafe locations (e.g. on the side of the highway) if no better options exist? If no, they will break their hours for a long as it takes to find a suitable truck stop, gas station, or rest area.
