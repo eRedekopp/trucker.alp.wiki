@@ -4,7 +4,7 @@
 * **Long Rest**: Either a *Sleeper Rest* or a *Restart Rest*. We use the term *Long Rest* when we haven't yet decided which of the two we plan on taking.
 * **Sleeper Rest**: A rest overnight intended to be used for sleeping, eating, showering, etc.
 * **Restart Rest**: A long rest for more than a day intended to reset the clock on the driver's 60/70 hour rules. 
-* **Reset Rest**: Interchangeable with *Restart Rest*
+* **Reset Rest**: Interchangeable with *Restart Rest*. For consistency, try not to use this term.
 * **Home Rest**: An extended rest (i.e. longer than a restart rest) at the driver's home.
 
 ## Locations
