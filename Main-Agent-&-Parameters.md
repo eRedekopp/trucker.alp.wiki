@@ -34,6 +34,7 @@ The `Main` agent contains most of the parameters for the model. For convenience,
 * **Driver Behaviour**
   * `doTrucksReturnHome`: If no, then truckers are in a single long driving period and never return home for home rest.
   * `targetDaysInDrivingPeriod`: If home rests are enabled, trucks will drive for this many days before returning home from wherever they are.
+  * `preferredMinDailyHours`: Drivers' minimum acceptable number of duty hours between sleeper rests. If they predict that they will not be able to legally work this number of hours in a day, the driver will choose to take a `RestartRest` if possible. 
   * `{mean,stdev,max}HomeRestHours`: Parameters for the normal distribution from which drivers draw the length of their home rests.
   * `driverMilesPerHour`: The constant speed at which truckers travel whenever they are driving, in MPH.
   * `maxDriveTimeOvershootHours`: How far over their legal hours will a trucker go to reach a truck stop if the only alternative is to park in an unsafe location?
