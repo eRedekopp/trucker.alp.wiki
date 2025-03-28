@@ -39,6 +39,10 @@ A `Trucker` lives a Sisyphean existence in which they can only ever be doing one
 * *Resting*: At a StoppableLocation (see `Location` agent documentation) resting before driving again in order to comply with regulations.
 * *Driving*: On the road heading toward the next stop in their journey.
 
+## Driving
+
+While driving, a `Trucker` travels at a constant speed of `driverMilesPerHour` along the route provided by JHighway (see *Routing*), and consumes a constant amount of fuel `driverMPG`. There is no consideration of traffic, road closures, or any other driving conditions. Truckers do not perform any actions while driving other than moving along the route -- the only exception to this is when the clock hits midnight and the driver logs their duty hours in the past day.
+
 ## Destination Selection
 
 This behaviour is illustrated in the Destination Selection Logic flowchart in the private Google Drive folder for this project.
