@@ -51,7 +51,7 @@ When the `Trucker` is `Loaded`, we use the gravity model found in the `Main` age
 
 ### Unloaded
 
-When the `Trucker` is `Unloaded`, we don't want them to have to drive too far to find their next load. Before selecting a random city, we first draw a random number to decide whether the new load can be found in the current city with probability `probShipperIsInSameCityAsReceiver`. If yes, the driver instantaneously arrives at the same destination again (i.e. *technically* starts and then stops driving, but drives for 0 distance) to pick up a new load. If no, then randomly select any city within `maxMilesToShipper` miles and pick up our load from there.
+When the `Trucker` is `Unloaded`, we don't want them to have to drive too far to find their next load. Before selecting a random city, we first draw a random number to decide whether the new load can be found in the current city with probability `probShipperIsInSameCityAsReceiver`. If yes, the driver instantaneously arrives at the same destination again (i.e. *technically* starts and then stops driving, but drives for 0 distance) to pick up a new load. If no, then randomly select any city within `maxMilesToShipper` miles with uniform probabilities and pick up our load from there.
 
 ### Home Rest
 
