@@ -22,7 +22,7 @@ A `City` is not a `StoppableLocation` and thus it has no network of parked `Truc
  
 ## GasStation
 
-A `GasStation` is a `StoppableLocation` where trucks can stop for a short rest or to get fuel, but cannot stay for a long rest. Truckers have no serious preference on whether they stop at a `GasStation` vs. a `TruckStop` or `RestArea` because they will only ever stop briefly for a short rest or fuel. `GasStation` agents are initialized by reading from the Allstays data file and selecting those where the number of stops is not listed or is listed as 1 or 0 spaces. `GasStation` agents have an unlimited capacity, meaning that any number of truckers can be refuelling or taking a short rest there at any time. However, due to the nature of how `Trucker` agents choose where to stop, there should rarely be more than one at any time. 
+A `GasStation` is a `StoppableLocation` where trucks can stop for a short rest or to get fuel, but cannot stay for a long rest. Truckers have no serious preference on whether they stop at a `GasStation` vs. a `TruckStop` or `RestArea` because they will only ever stop briefly for a short rest or fuel. `GasStation` agents are initialized by reading from the Allstays data file and selecting those where the number of stops is not listed or is listed as 1 or 0 spaces. `GasStation` agents have an unlimited capacity, meaning that any number of truckers can be refuelling or taking a short rest there at any time. However, due to the nature of how `Trucker` agents choose where to stop, there should rarely be more than one at a time.
 
 ## TruckStop
 
