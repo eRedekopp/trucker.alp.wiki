@@ -39,6 +39,7 @@ The `Main` agent contains most of the parameters for the model. For convenience,
   * `maxDriveTimeOvershootHours`: How far over their legal hours will a trucker go to reach a truck stop if the only alternative is to park in an unsafe location?
   * `maxDriveTimeUndershootHours`: How far under their legal hours will a trucker go to reach a truck stop if the only alternative is to drive past the farthest truck stop and park in an unsafe location?
   * `{min,max,mean,stdev}WaitBeforeStart`: Parameters for the normal distribution from which truckers draw the length of their wait before they start their first driving period. Drivers' start times are staggered so that they get more evenly spread out and reduce the length of the burn-in period.
+  * `refuelThresholdPct`: The proportion of fuel [0.0, 1.0] remaining where a `Trucker` will decide to refuel if possible.
 
 * **Rest Area Parking Capacity**
   * The dataset for rest areas does not contain any data about parking capacity, so we have to make some up. We sort rest areas into one of three categories: "Welcome Center", "Service Plaza", and "Other". Categorization is based on the truck stop's name in the dataset; for example, all rest areas with "welcome center" in the name are considered to be welcome centres. Rest areas are assigned capacities based on their type, given by the parameters below:
