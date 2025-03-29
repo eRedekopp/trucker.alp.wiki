@@ -15,7 +15,7 @@ Essentially everything of consequence happens at the points where a `Trucker` st
 * `isGoingHome`: Are we currently heading home? As opposed to heading toward a shipper/receiver.
 * `plannedStops`: A list containing all the stops that we've already planned on taking, as duples of `RestType` and `StoppableLocation`. This list does not include the next stop, which is instead stored in `nextStop`.
 * `nextRestType`: The `RestType` that we will take when we arrive at our next stop. 
-  * This value gets set each time the `Trucker` stops driving. If it is a `LongRest`, first decide which type of rest we're taking before setting it.
+  * This variable exists so that we don't have to repeatedly decide which type of rest to take when the rest type indicated in `nextStop` is a Long Rest. When the `Trucker` stops, look at the rest type in `nextStop`. If it is a Long Rest, decide which rest to take and store that in this variable. Otherwise, just save the rest type in the variable directly.
 * `currentRoute`: Navigation information including nearby stops for the current trip, provided by JHighway.
 * `restCreditHours`: See the *Rest Credit* section of this document.
 * `homeRestHours`: How long is our next home rest going to be?
