@@ -63,9 +63,9 @@ If home rest is enabled in the experiment parameters, then `Trucker` agents will
 
 ## Stop Selection
 
-This behaviour is illustrated in the Truck Stop Selection Logic flowchart in the private Google Drive folder for this project. The stop selection logic is critical to the model's behaviour, as it is a key driver of when/how truck stops become crowded with drivers. 
+This behaviour is illustrated in the Truck Stop Selection Logic flowchart in the private Google Drive folder for this project. This section contains a general overview of the process; details can be found in the flow chart. The stop selection logic is critical to the model's behaviour, as it is a key driver of when/how truck stops become crowded with drivers. 
 
-Each time a `Trucker` starts driving, they run the decision process described in the Truck Stop Selection Logic flowchart. This is well explained by the flowchart and doesn't require much additional comment in this document. In brief, if the Trucker hasn't already decided on their next stop, then they first check how far they can drive that day, find the stop that gets them closest to that number, plan for a 30-minute rest along the way if needed, and start driving. This is simple and routine when a `Trucker` is just starting for the day and has plenty of hours. However, this process also runs after a truck gets rejected from a truck stop and the truck might have a very small number of remaining hours, which can get nasty and send trucks to undesirable locations when nearby parking is full. 
+Each time a `Trucker` starts driving, if they haven't already decided on their next stop, they run the decision process described in the Truck Stop Selection Logic flowchart. They start by making a list of stops that will result in them arriving near their preferred time in the evening and try to drive to the farthest one. If there isn't a reasonable stop in that range, then they expand the arrival time range and try again. If they still can't find a reasonable stop, then they make a list of all possible stops with any arrival time and drive to the one that maximizes their driving hours for the day. If they *still* aren't able to find a stop after all this, then they log an error message and drive to the nearest stop in any direction for a long rest.
 
 ## Rest Selection
 
