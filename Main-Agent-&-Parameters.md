@@ -32,6 +32,7 @@ The `Main` agent contains most of the parameters for the model. For convenience,
   * `disable78DayRule`: If yes, the experiment disables the maximum 7-day and 8-day duty hour rules for truckers, and truckers will not consider them in their calculations. This is effectively the same as setting `maxDutyHours7Day` and `maxDutyHours8Day` to infinity.
 
 * **Driver Behaviour**
+  * `consecutiveDenialsBeforeGiveUp`: If a driver is denied parking this many times in a row, they will simply take a rest at their current location.
   * `doTrucksReturnHome`: If no, then truckers are in a single long driving period and never return home for home rest.
   * `targetDaysInDrivingPeriod`: If home rests are enabled, trucks will drive for this many days before returning home from wherever they are.
   * `preferredMinDailyHours`: Drivers' minimum acceptable number of duty hours between sleeper rests. If they predict that they will not be able to legally work this number of hours in a day, the driver will choose to take a `RestartRest` if possible. 
