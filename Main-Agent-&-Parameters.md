@@ -2,6 +2,10 @@
 
 The `Main` agent is relatively simple and doesn't contain much business logic. It mostly just gets everything ready and starts the simulation. It also has some nice visuals that can be used while running the model in the AnyLogic UI on the local machine. Since the parameters are all included in the `Main` agent, we include the parameter list in this page too.
 
+# Units
+
+Units in this model are a little bit weird, and perhaps in a future version of this model we should standardize it around meters because that's what GraphHopper and JHighway use. For now, the AnyLogic portions of the model use miles, and JHighway uses meters and kilometers. Make sure that you understand your units when looking through the model, and use the convenience methods in `Trucker` to convert between them.
+
 # Parameters
 
 The `Main` agent contains most of the parameters for the model. For convenience, these are separated into categories which are grouped together in the canvas area.
