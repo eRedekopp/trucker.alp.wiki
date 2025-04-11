@@ -96,7 +96,7 @@ There is a *small imperfection* with the way that drivers track their hours. If 
 
 This section discusses the process of arriving at a `Location` from the `Trucker`'s perspective. This behaviour is also discussed in the `Location` agent documentation. Note that some of this information is better illustrated by the Truck Stop Selection Logic flowchart. 
 
-The process for arriving at a stop differs depending on whether it is a `Location` or a `StoppableLocation`. The two cases are described below. Note that any time a `Trucker` stops for a `SleeperRest` anywhere except a truck stop, they will go to the nearest truck stop en route for a short rest afterward. We imagine that in the real-world scenario the driver would use this opportunity to buy food, shower, etc. 
+The process for arriving at a stop differs depending on whether it is a `Location` or a `StoppableLocation`. The two cases are described below. Note that any time a `Trucker` stops for a `SleeperRest` anywhere except a truck stop, they will go to the nearest truck stop en route for a short rest afterward if one is available. We imagine that in the real-world scenario the driver would use this opportunity to buy food, shower, etc. We call this type of rest an *early short rest*.
 
 ## Stoppable Location
 
