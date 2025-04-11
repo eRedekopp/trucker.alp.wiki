@@ -42,6 +42,8 @@ A `RoadsideTruckStop` is generated at the current location when a trucker's hour
 
 This class is not an agent, but is worth mentioning for clarity. The JHighway package generates these objects called LocationAlongPath, representing a location that is specifically along the driver's current route (and thus considered to be a potential target). You may see these objects being used in Trucker.alp code. Similarly, you may occasionally see raw use of the com.github.eredekopp.JHighway.Location class -- this is the Location class used in JHighway and is not an agent type; use of this class should be avoided unless necessary to avoid confusion. See the JHighway documentation for more information.
 
+Truckers find locations by looking at the cached JHighway route data, which itself contains LocationAlongPath objects. To use these locations in the model, you must find the associated Location agent for it. This can be easily done through the `main.getLocation` function.
+
 # Handling Locations
 
 Information about Locations is stored in a few different places which are used for different purposes. This section deals with JHighway and GravityModelDistribution which are dependencies of Trucker.alp; you can find more details about them in their specific documentation and the home page of this documentation. 
